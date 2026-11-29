@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Jwngma Basumatary — Environmental Planner & Spatial Technologist</title>
+    <meta name="description" content="Portfolio of Dr. Jwngma Basumatary - Environmental Planner, Geo-Informatics Specialist & Spatial Data Designer based in Dubai & New Delhi.">
+    
+    <!-- Google Fonts: Inter & Syne -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090b0e',
+                        surface: '#0f141c',
+                        surfaceBorder: 'rgba(255, 255, 255, 0.08)',
+                        emeraldAccent: '#10b981',
+                        cyanAccent: '#06b6d4',
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.35 },
+                            '50%': { opacity: 0.7 },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Glassmorphism custom styling */
+        .glass-panel {
+            background: rgba(15, 20, 28, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(16, 185, 129, 0.35);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Glowing text gradient */
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 30%, #a7f3d0 70%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-emerald {
+            background: linear-gradient(135deg, #34d399 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Topographic contour background pattern simulation */
+        .bg-mesh-radial {
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 70%, rgba(6, 182, 212, 0.10) 0%, transparent 50%);
+        }
+
+        /* Hide scrollbar while keeping functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-obsidian text-slate-300 font-sans antialiased overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Topographic & Interactive Geo-Constellation Canvas -->
+    <canvas id="geo-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+
+    <!-- Background Radial Accents -->
+    <div class="fixed inset-0 bg-mesh-radial pointer-events-none z-0"></div>
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-5 inset-x-0 z-50 flex justify-center px-4">
+        <nav class="glass-panel rounded-full px-5 py-2.5 flex items-center justify-between gap-6 max-w-4xl w-full border border-white/10 shadow-2xl transition-all">
+            <!-- Brand -->
+            <a href="#top" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center font-display font-extrabold text-black text-base shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                    J
+                </div>
+                <span class="font-display font-bold text-white tracking-wider text-sm sm:text-base group-hover:text-emerald-400 transition-colors">JWNGMA</span>
+            </a>
+
+            <!-- Status Pill -->
+            <div class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Open for Research & Spatial Advisory</span>
+            </div>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-emerald-400 transition-colors">About</a>
+                <a href="#expertise" class="hover:text-emerald-400 transition-colors">Expertise</a>
+                <a href="#projects" class="hover:text-emerald-400 transition-colors">Projects</a>
+                <a href="#metrics" class="hover:text-emerald-400 transition-colors">Impact</a>
+            </div>
+
+            <!-- Action Button -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition-all font-semibold shadow-md shadow-emerald-500/20 hover:shadow-emerald-500/40">
+                    Let's Connect
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden p-2 text-slate-400 hover:text-white" aria-label="Toggle Navigation">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Drawer Navigation -->
+    <div id="mobileDrawer" class="fixed inset-0 z-40 bg-obsidian/95 backdrop-blur-xl flex flex-col items-center justify-center gap-6 text-xl font-display font-semibold transition-all duration-300 -translate-y-full opacity-0 pointer-events-none lg:hidden">
+        <button id="closeDrawerBtn" class="absolute top-6 right-6 p-2 text-slate-400 hover:text-white" aria-label="Close Navigation">
+            <i data-lucide="x" class="w-7 h-7"></i>
+        </button>
+        <a href="#about" class="mobile-nav-link text-slate-300 hover:text-emerald-400 transition-colors">About</a>
+        <a href="#expertise" class="mobile-nav-link text-slate-300 hover:text-emerald-400 transition-colors">Expertise</a>
+        <a href="#projects" class="mobile-nav-link text-slate-300 hover:text-emerald-400 transition-colors">Projects</a>
+        <a href="#metrics" class="mobile-nav-link text-slate-300 hover:text-emerald-400 transition-colors">Impact</a>
+        <a href="#contact" class="mobile-nav-link text-emerald-400 border border-emerald-500/30 px-6 py-2 rounded-full">Contact Me</a>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 pt-32 sm:pt-40" id="top">
+
+        <!-- Hero Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Details -->
+                <div class="lg:col-span-7 space-y-6 text-left">
+                    
+                    <!-- Terminal Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-surfaceBorder text-slate-300 text-xs font-mono shadow-inner">
+                        <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        <span class="text-slate-400">status:</span>
+                        <span class="text-emerald-400 font-medium">Ready to debug spatial & environmental puzzles</span>
+                    </div>
+
+                    <!-- Hero Title -->
+                    <div class="space-y-2">
+                        <p class="text-sm uppercase tracking-widest text-emerald-400 font-mono font-medium">Spatial Technologist & Urban Planner</p>
+                        <h1 class="text-4xl sm:text-6xl xl:text-7xl font-display font-extrabold tracking-tight text-white leading-none">
+                            Dr. Jwngma <br/>
+                            <span class="text-gradient">Basumatary</span>
+                        </h1>
+                    </div>
+
+                    <!-- Subtitle -->
+                    <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl font-light">
+                        Bridging ecology, remote sensing, and intuitive web systems. Over <strong>7+ years</strong> designing spatial analytics architectures, environmental models, and interactive tools for government, academic, and research ecosystems.
+                    </p>
+
+                    <!-- Tech Tags Pill Cloud -->
+                    <div class="flex flex-wrap gap-2 pt-2 text-xs font-mono text-slate-400">
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 hover:border-emerald-500/40 transition">Google Earth Engine</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 hover:border-emerald-500/40 transition">GIS & Remote Sensing</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 hover:border-emerald-500/40 transition">Python Analytics</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 hover:border-emerald-500/40 transition">Spatial UI/UX</span>
+                    </div>
+
+                    <!-- Call To Actions -->
+                    <div class="pt-4 flex flex-wrap items-center gap-4">
+                        <a href="#projects" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-emerald-500/25 flex items-center gap-2 group">
+                            <span>Explore Projects</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-transform"></i>
+                        </a>
+                        <a href="#contact" class="px-6 py-3 rounded-xl glass-card text-white hover:text-emerald-400 font-medium text-sm transition-all flex items-center gap-2">
+                            <span>Get In Touch</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/jwngma" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl glass-card text-slate-300 hover:text-emerald-400 transition-colors" title="LinkedIn">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                        <a href="https://www.researchgate.net/profile/Jwngma-Basumatary-2" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl glass-card text-slate-300 hover:text-cyan-400 transition-colors" title="ResearchGate">
+                            <i data-lucide="book-open" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Right Visual: Interactive Dynamic Hologram Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <!-- Glow behind card -->
+                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-emerald-500 to-cyan-500 opacity-20 blur-xl"></div>
+                        
+                        <!-- Main Card -->
+                        <div class="relative glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 space-y-6 overflow-hidden">
+                            <!-- Header info -->
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                                        <i data-lucide="globe-2" class="w-6 h-6 animate-spin" style="animation-duration: 20s;"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-white font-display font-bold text-base">Dubai / New Delhi</h3>
+                                        <p class="text-xs text-slate-400 font-mono">25.2048° N, 55.2708° E</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">Active Node</span>
+                            </div>
+
+                            <!-- Abstract Geo Graphic (SVG Elevation Mesh) -->
+                            <div class="h-44 w-full rounded-2xl bg-surface/80 border border-white/5 relative flex items-center justify-center overflow-hidden p-3">
+                                <svg class="w-full h-full text-emerald-500/40" viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 120 C 80 80, 120 150, 200 110 C 280 70, 320 130, 400 90 L 400 160 L 0 160 Z" fill="url(#gradient-green)" opacity="0.4"/>
+                                    <path d="M0 80 C 70 40, 140 110, 220 70 C 300 30, 340 100, 400 60" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4 2"/>
+                                    <path d="M0 110 C 90 70, 160 130, 240 85 C 310 50, 360 95, 400 80" stroke="#06b6d4" stroke-width="1.5"/>
+                                    <circle cx="200" cy="110" r="4" fill="#34d399" class="animate-ping"/>
+                                    <circle cx="200" cy="110" r="3" fill="#ffffff"/>
+                                    <defs>
+                                        <linearGradient id="gradient-green" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.6"/>
+                                            <stop offset="100%" stop-color="#090b0e" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div class="absolute bottom-2 left-3 text-[10px] font-mono text-slate-400 bg-obsidian/70 px-2 py-0.5 rounded border border-white/5">
+                                    Spatial Model Layer 04.v2
+                                </div>
+                            </div>
+
+                            <!-- Highlights List -->
+                            <div class="space-y-3 font-mono text-xs">
+                                <div class="flex items-center justify-between text-slate-300">
+                                    <span class="text-slate-400 flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i> Research Focus:</span>
+                                    <span class="text-slate-200">Urban Wetlands & Climate</span>
+                                </div>
+                                <div class="flex items-center justify-between text-slate-300">
+                                    <span class="text-slate-400 flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i> Institutional Work:</span>
+                                    <span class="text-slate-200">MoHUA, AICTE, NGT</span>
+                                </div>
+                                <div class="flex items-center justify-between text-slate-300">
+                                    <span class="text-slate-400 flex items-center gap-2"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i> Core Stack:</span>
+                                    <span class="text-slate-200">GEE, QGIS, Python, JS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Stats Counter Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" id="metrics">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Stat 1 -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold text-white mb-1 group-hover:text-emerald-400 transition-colors">
+                        <span class="counter" data-target="7">0</span>+
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Years Experience</p>
+                </div>
+                <!-- Stat 2 -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold text-white mb-1 group-hover:text-cyan-400 transition-colors">
+                        <span class="counter" data-target="11">0</span>+
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Notable Projects</p>
+                </div>
+                <!-- Stat 3 -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold text-white mb-1 group-hover:text-emerald-400 transition-colors">
+                        <span class="counter" data-target="3">0</span>+
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Published Papers / Chapters</p>
+                </div>
+                <!-- Stat 4 -->
+                <div class="glass-card rounded-2xl p-6 text-center group">
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold text-white mb-1 group-hover:text-cyan-400 transition-colors">
+                        <span class="counter" data-target="4">0</span>+
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 font-medium">Certifications & Honors</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Continuous Marquee -->
+        <section class="py-8 overflow-hidden border-y border-white/5 bg-surface/50 backdrop-blur-sm mt-8">
+            <div class="flex whitespace-nowrap overflow-hidden">
+                <div class="flex gap-8 animate-marquee text-xs sm:text-sm font-mono uppercase tracking-widest text-slate-400 items-center">
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Urban & Environmental Planning</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Geo-Informatics & GIS</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Google Earth Engine</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Spatial Decision Support Systems</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Remote Sensing & Spectral Modeling</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Full Stack Web GIS</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Environmental Carrying Capacity</span>
+                    <!-- Duplicate for smooth endless marquee loop -->
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Urban & Environmental Planning</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Geo-Informatics & GIS</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Google Earth Engine</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Spatial Decision Support Systems</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Remote Sensing & Spectral Modeling</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Full Stack Web GIS</span>
+                    <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Environmental Carrying Capacity</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20" id="about">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-4">
+                    <div class="sticky top-28 space-y-4">
+                        <span class="text-xs uppercase tracking-widest text-emerald-400 font-mono font-medium">Background & Vision</span>
+                        <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-white">Synthesizing ecology with code & design.</h2>
+                        <div class="h-1 w-20 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-full"></div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Based in New Delhi, I work at the intersection of environmental sciences, high-resolution geospatial intelligence, and modern web interfaces.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
+                        <h3 class="text-xl font-display font-bold text-white">Holistic Environmental Strategy</h3>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                            My journey in urban and environmental planning emerged from observing the vulnerability of natural buffers in rapidly developing metropolitan hubs. Over 7+ years in consulting, academia (visiting faculty, external expert, and doctoral researcher), and field analytics, I have spearheaded strategies from <strong>Taj Trapezium Zone eco-protection</strong> and <strong>Urban Wetland Toolkits</strong> to <strong>AIIMS site restoration</strong> under National Green Tribunal (NGT) oversight.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                            Beyond standard GIS outputs, I construct custom web systems, exploratory data visualizations, and automated Python pipelines ensuring planners, policy makers, and community members can interact with complex environmental evidence effortlessly.
+                        </p>
+                    </div>
+
+                    <!-- Skills & Tech Architecture Matrix -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-card rounded-2xl p-6">
+                            <div class="flex items-center gap-3 mb-3 text-emerald-400">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
+                                <h4 class="font-display font-bold text-white text-base">Spatial & Analytics Stack</h4>
+                            </div>
+                            <ul class="space-y-2 text-xs font-mono text-slate-300">
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> Google Earth Engine (JavaScript/Python)</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> QGIS, ArcGIS Pro, PostGIS, GeoPandas</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> Air Pollution & Hydrological Modeling</li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">▹</span> Drone & Satellite Imagery Pre-processing</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6">
+                            <div class="flex items-center gap-3 mb-3 text-cyan-400">
+                                <i data-lucide="code-2" class="w-5 h-5"></i>
+                                <h4 class="font-display font-bold text-white text-base">Web & Visualization Stack</h4>
+                            </div>
+                            <ul class="space-y-2 text-xs font-mono text-slate-300">
+                                <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> Modern Web (HTML5, Tailwind, JS/TS)</li>
+                                <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> Mapbox GL, Leaflet, D3.js Dataviz</li>
+                                <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> CMS (WordPress, Headless APIs, Webflow)</li>
+                                <li class="flex items-center gap-2"><span class="text-cyan-400">▹</span> UI/UX Prototyping (Figma & Vector Design)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expertise & Services Grid -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20" id="expertise">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs uppercase tracking-widest text-emerald-400 font-mono font-medium">Domain Capacities</span>
+                <h2 class="text-3xl sm:text-5xl font-display font-extrabold text-white">What I Bring to the Table</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Comprehensive services spanning territorial conservation, machine learning in remote sensing, and tailored digital interfaces.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Service 1 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-emerald-500/50 group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-5 group-hover:bg-emerald-500/20 transition">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Spatial & Regional Planning</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Structuring comprehensive master plans, zoning strategies, and ecologically sensitive area preservation using multi-criteria spatial evaluation.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-cyan-500/50 group">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5 group-hover:bg-cyan-500/20 transition">
+                        <i data-lucide="satellite" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Geo-Informatics & Earth Engine</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Scripting automated satellite time-series analysis in Google Earth Engine to monitor land surface temp, NDVI indices, and environmental shifts.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-emerald-500/50 group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-5 group-hover:bg-emerald-500/20 transition">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Environmental Analytics</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Carrying capacity studies, air quality dispersal models, and basin-scale wetland ecological assessments converting complex numbers into clear policies.
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-cyan-500/50 group">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5 group-hover:bg-cyan-500/20 transition">
+                        <i data-lucide="layout" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Web GIS & UI Engineering</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Developing reactive web dashboards, map portals, and tailored landing pages with high tactile feel and fluid responsiveness.
+                    </p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-emerald-500/50 group">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-5 group-hover:bg-emerald-500/20 transition">
+                        <i data-lucide="feather" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Design & Visual Communication</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Publishable cartography, infographic reports, research posters, and comprehensive branding solutions for institutions and conservation bodies.
+                    </p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="glass-card rounded-2xl p-6 hover:border-cyan-500/50 group">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5 group-hover:bg-cyan-500/20 transition">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-display font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Academic Studios & Training</h3>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                        Mentoring postgraduate students and conducting resource capacity development (ENVIS, GSDP, AICTE) in sustainable spatial methods.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Selected Projects Portfolio with Filterable Tabs -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20" id="projects">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-emerald-400 font-mono font-medium">Selected Portfolio</span>
+                    <h2 class="text-3xl sm:text-5xl font-display font-extrabold text-white">Featured Works & Studies</h2>
+                </div>
+                
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl glass-panel text-xs font-mono" id="filter-container">
+                    <button class="filter-btn active px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-bold transition" data-filter="all">All (11)</button>
+                    <button class="filter-btn px-3.5 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition" data-filter="policy">Policy & Regional</button>
+                    <button class="filter-btn px-3.5 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition" data-filter="research">Research & NGT</button>
+                    <button class="filter-btn px-3.5 py-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition" data-filter="academic">Academia & Training</button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+
+                <!-- Project 1 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col justify-between" data-category="policy">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">CONSULTANCY</span>
+                            <span class="text-slate-400">2018</span>
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-white group-hover:text-emerald-300 transition-colors">Taj Trapezium Zone (TTZ)</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm line-clamp-3">
+                            Comprehensive environmental planning and buffer preservation study safeguarding the Taj Mahal eco-sensitive corridor against emissions and industrial creep.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">GIS & Zone Buffer Analysis</span>
+                        <button onclick="openModal('Taj Trapezium Zone (TTZ)', 'Consultancy (2018)', 'Assisted in delineating pollution dispersal zones, industrial buffer constraints, and green belt augmentation strategies for the 10,400 sq km Taj Trapezium Zone. Generated environmental hazard baseline datasets and land-use compliance layers.', ['GIS Mapping', 'Heritage Conservation', 'Buffer Zoning'])" class="p-2 rounded-lg bg-white/5 hover:bg-emerald-500 hover:text-slate-950 text-slate-300 transition">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col justify-between" data-category="policy">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">CONSULTANCY</span>
+                            <span class="text-slate-400">2019</span>
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-white group-hover:text-cyan-300 transition-colors">Urban Wetland Toolkit</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm line-clamp-3">
+                            Developed a structured decision-support toolkit for urban planners to identify, map, and assess ecosystem services provided by distressed inland urban water bodies.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">Hydrology & Habitat Indices</span>
+                        <button onclick="openModal('Urban Wetland Toolkit', 'Consultancy (2019)', 'Formulated standard operating procedures and geospatial evaluation matrices for municipal bodies to audit lake health, encroachment vulnerabilities, and storm-water absorption potential across Indian metropolitan zones.', ['Wetland Restoration', 'Remote Sensing', 'Decision Matrix'])" class="p-2 rounded-lg bg-white/5 hover:bg-cyan-400 hover:text-slate-950 text-slate-300 transition">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col justify-between" data-category="research">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">RESEARCH PROJECT</span>
+                            <span class="text-slate-400">2020</span>
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-white group-hover:text-amber-300 transition-colors">Air Pollution Carrying Capacity</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm line-clamp-3">
+                            Airshed boundary modeling and assimilation capacity calculations to determine how much industrial and vehicular load urban corridors can handle before critical threshold breakdown.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">Meteorology & Airshed Modeling</span>
+                        <button onclick="openModal('Air Pollution Carrying Capacity', 'Research Project (2020)', 'Calculated meteorological ventilation coefficients, mixing heights, and emission source loads to determine seasonal carrying capacities for non-attainment cities in Northern India.', ['Ventilation Indices', 'Airshed GIS', 'Policy Advisory'])" class="p-2 rounded-lg bg-white/5 hover:bg-amber-400 hover:text-slate-950 text-slate-300 transition">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col justify-between" data-category="research">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20">NGT CASE / STUDY</span>
+                            <span class="text-slate-400">2023</span>
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-white group-hover:text-rose-300 transition-colors">Site Improvement Plan — AIIMS</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm line-clamp-3">
+                            Environmental remediation and green footprint revitalization plan commissioned under the oversight of the National Green Tribunal (NGT) for the premier medical institute campus.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">Urban Forestry & Drainage</span>
+                        <button onclick="openModal('Site Improvement Plan - AIIMS', 'Research / NGT Case (2023)', 'Conducted tree canopy inventory, surface runoff modeling, and ecological restoration planning for AIIMS New Delhi to satisfy stringent National Green Tribunal directives.', ['NGT Compliance', 'Campus Ecology', 'Drainage Redesign'])" class="p-2 rounded-lg bg-white/5 hover:bg-rose-400 hover:text-slate-950 text-slate-300 transition">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col justify-between" data-category="policy">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">MOHUA PROJECT</span>
+                            <span class="text-slate-400">2024</span>
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-white group-hover:text-purple-300 transition-colors">Smart City Mission Assessment</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm line-clamp-3">
+                            National evaluation of smart urban interventions funded by the Ministry of Housing and Urban Affairs (MoHUA), auditing environmental sensors and tech infrastructure outcomes.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">MoHUA Analytics & Indices</span>
+                        <button onclick="openModal('Smart City Mission Assessment', 'Research Project - MoHUA (2024)', 'Synthesized multi-city KPIs, live sensor integration, and civic infrastructure outcomes for designated Smart Cities across India under Ministry of Housing and Urban Affairs frameworks.', ['Smart Cities', 'Sensor Audit', 'Urban Governance'])" class="p-2 rounded-lg bg-white/5 hover:bg-purple-400 hover:text-slate-950 text-slate-300 transition">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col justify-between" data-category="research">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">AICTE MISSION</span>
+                            <span class="text-slate-400">2022</span>
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-white group-hover:text-blue-300 transition-colors">Mission Amrit Sarovar</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm line-clamp-3">
+                            Spatial identification, capacity surveying, and water rejuvenation framework for rejuvenating 75 water bodies per rural district under India's national mission.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">Pond Rejuvenation & Remote Sensing</span>
+                        <button onclick="openModal('Mission Amrit Sarovar Assessment', 'AICTE Project (2022)', 'Deployed satellite-based NDWI time tracking to map abandoned retention ponds, calculating siltation levels and recommending nature-based percolation basins.', ['Water Harvesting', 'Satellite NDWI', 'AICTE Initiative'])" class="p-2 rounded-lg bg-white/5 hover:bg-blue-400 hover:text-slate-950 text-slate-300 transition">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 7 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col justify-between" data-category="research">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">RESEARCH PROJECT</span>
+                            <span class="text-slate-400">2022</span>
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-white group-hover:text-emerald-300 transition-colors">Hill Area Planning Guidelines</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm line-clamp-3">
+                            Terrain slope stability modeling, landslide hazard zonation (LHZ), and eco-sensitive infrastructure guidelines tailored for high-altitude fragile Himalayan belts.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">DEM & Slope Stability</span>
+                        <button onclick="openModal('Hill Area Planning Guidelines', 'Research Project (2022)', 'Calculated high-resolution digital elevation models (DEM), slope aspect ratios, and hydrological flow paths to formulate structural building codes preventing slope failures in hill towns.', ['Slope Stability', 'DEM Analysis', 'Disaster Mitigation'])" class="p-2 rounded-lg bg-white/5 hover:bg-emerald-400 hover:text-slate-950 text-slate-300 transition">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 8 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col justify-between" data-category="academic">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">VISITING FACULTY</span>
+                            <span class="text-slate-400">2021 & 2023</span>
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-white group-hover:text-indigo-300 transition-colors">Environmental Studio Mentorship</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm line-clamp-3">
+                            Mentored Master's in Planning students across Environmental Planning Studios and Integrated Urban Studios, teaching cutting-edge GIS & data-driven problem solving.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">Higher Education & Curricula</span>
+                        <button onclick="openModal('Master’s Planning Studios', 'Visiting Faculty (2021-2023)', 'Guided graduate research cohorts in deploying Python GIS, QGIS plugins, and land cover classification matrices to solve real-world municipal problems across Indian regions.', ['Postgraduate Studio', 'GIS Mentorship', 'Curriculum Design'])" class="p-2 rounded-lg bg-white/5 hover:bg-indigo-400 hover:text-slate-950 text-slate-300 transition">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 9 -->
+                <div class="project-card glass-card rounded-2xl overflow-hidden group flex flex-col justify-between" data-category="academic">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded bg-teal-500/10 text-teal-300 border border-teal-500/20">RESOURCE PERSON</span>
+                            <span class="text-slate-400">2022</span>
+                        </div>
+                        <h3 class="text-xl font-display font-bold text-white group-hover:text-teal-300 transition-colors">ENVIS Green Skills Course</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm line-clamp-3">
+                            Designed course material and led live labs for the Green Skill Development Programme (GSDP), upskilling youth in environmental spatial tools and data collection.
+                        </p>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-white/5 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">ENVIS / Ministry of Env</span>
+                        <button onclick="openModal('ENVIS Green Skills Development', 'Resource Person (2022)', 'Delivered practical GIS and field GPS data capture training under the ENVIS Centre initiative, empowering professionals with green job qualifications.', ['Green Skills', 'Field GPS', 'Capacity Building'])" class="p-2 rounded-lg bg-white/5 hover:bg-teal-400 hover:text-slate-950 text-slate-300 transition">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Interactive Contact Section -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20" id="contact">
+            <div class="glass-panel rounded-3xl p-8 sm:p-12 border border-white/10 relative overflow-hidden">
+                <!-- Ambient glow -->
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="text-xs uppercase tracking-widest text-emerald-400 font-mono font-medium">Initiate Collaboration</span>
+                        <h2 class="text-4xl sm:text-6xl font-display font-extrabold text-white leading-tight">
+                            Let's build <br/><span class="text-gradient">impactful solutions.</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Have an environmental initiative, spatial platform requirement, research paper, or speaking opportunity? Let's discuss how we can partner up.
+                        </p>
+
+                        <div class="space-y-3 font-mono text-sm pt-2">
+                            <a href="mailto:jwngma@example.com" class="flex items-center gap-3 text-slate-300 hover:text-emerald-400 transition-colors">
+                                <i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i>
+                                <span>jwngmabasumatary@gmail.com</span>
+                            </a>
+                            <div class="flex items-center gap-3 text-slate-300">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i>
+                                <span>Dubai / New Delhi (Available Worldwide)</span>
+                            </div>
+                        </div>
+
+                        <!-- Social Buttons -->
+                        <div class="flex items-center gap-4 pt-4">
+                            <a href="https://www.linkedin.com/in/jwngma" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500/40 text-slate-300 hover:text-white flex items-center gap-2 text-xs font-mono transition">
+                                <i data-lucide="linkedin" class="w-4 h-4 text-emerald-400"></i>
+                                <span>LinkedIn Profile</span>
+                            </a>
+                            <a href="https://www.researchgate.net/profile/Jwngma-Basumatary-2" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-cyan-500/40 text-slate-300 hover:text-white flex items-center gap-2 text-xs font-mono transition">
+                                <i data-lucide="book-open" class="w-4 h-4 text-cyan-400"></i>
+                                <span>ResearchGate</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Clean Direct Message Form -->
+                    <div class="lg:col-span-6">
+                        <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-xs font-mono text-slate-400 mb-1">YOUR NAME</label>
+                                <input type="text" id="name" required placeholder="Dr. / Ar. / Er. Jane Doe" class="w-full px-4 py-3 rounded-xl bg-surface/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition text-sm">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-mono text-slate-400 mb-1">EMAIL ADDRESS</label>
+                                <input type="email" id="email" required placeholder="jane@organization.org" class="w-full px-4 py-3 rounded-xl bg-surface/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition text-sm">
+                            </div>
+                            <div>
+                                <label for="projectType" class="block text-xs font-mono text-slate-400 mb-1">INQUIRY TYPE</label>
+                                <select id="projectType" class="w-full px-4 py-3 rounded-xl bg-surface/90 border border-white/10 text-slate-300 focus:outline-none focus:border-emerald-500 transition text-sm">
+                                    <option value="Consultancy">Spatial & Environmental Consultancy</option>
+                                    <option value="Research">Academic / Research Collaboration</option>
+                                    <option value="WebGIS">Web GIS / Data Visualization App</option>
+                                    <option value="Speaking">Guest Lecture / Workshop</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-xs font-mono text-slate-400 mb-1">PROJECT DETAILS / MESSAGE</label>
+                                <textarea id="message" rows="4" required placeholder="Tell me about your site, objective, or timeframe..." class="w-full px-4 py-3 rounded-xl bg-surface/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition text-sm resize-none"></textarea>
+                            </div>
+                            <button type="submit" id="submitBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-display font-bold text-sm tracking-wide transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+                                <span>Transmit Message</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+
+                        <!-- Success Box (Hidden initially) -->
+                        <div id="formSuccess" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-3">
+                            <i data-lucide="check-circle" class="w-5 h-5 flex-shrink-0"></i>
+                            <span>Message prepared! In this live preview environment, your inquiry is ready to dispatch directly to Jwngma.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-10 relative z-10 text-xs font-mono text-slate-400 bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Designed & Curated by Jwngma Basumatary</span>
+            </div>
+            <div>
+                © 2026 Jwngma. All Rights Reserved.
+            </div>
+            <a href="#top" class="hover:text-emerald-400 transition-colors flex items-center gap-1">
+                <span>Back to Top</span>
+                <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal (Single instance dynamic) -->
+    <div id="projectModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="glass-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 space-y-5 border border-white/10 relative transform scale-95 transition-transform duration-300" id="modalCard">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-2" aria-label="Close modal">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="space-y-1">
+                <span id="modalMeta" class="text-xs font-mono text-emerald-400 uppercase tracking-wider">PROJECT</span>
+                <h3 id="modalTitle" class="text-2xl font-display font-bold text-white">Project Title</h3>
+            </div>
+            <p id="modalDesc" class="text-slate-300 text-sm leading-relaxed">Detailed project description goes here.</p>
+            <div class="space-y-2">
+                <div class="text-xs font-mono text-slate-400">KEY FOCUS AREAS:</div>
+                <div id="modalTags" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="pt-2">
+                <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-xs font-mono transition">
+                    Dismiss
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Interactive Geo-Contour & Particle Constellation on Canvas
+        const canvas = document.getElementById('geo-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        const particleCount = 42;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            createParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.45;
+                this.vy = (Math.random() - 0.5) * 0.45;
+                this.radius = Math.random() * 1.5 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#10b981';
+                ctx.fill();
+            }
+        }
+
+        function createParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Connect nearby nodes like a GIS triangulation / Delaunay mesh
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(16, 185, 129, ${0.15 * (1 - dist / 130)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animateCanvas();
+
+        // 2. Stat Counter Animation on Viewport Scroll
+        const counters = document.querySelectorAll('.counter');
+        let counterStarted = false;
+
+        function runCounters() {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const speed = 25; // millisecond steps
+                const increment = Math.ceil(target / 40) || 1;
+
+                const updateCount = () => {
+                    count += increment;
+                    if (count < target) {
+                        counter.innerText = count;
+                        setTimeout(updateCount, speed);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const metricsSection = document.getElementById('metrics');
+            if (!metricsSection) return;
+            const rect = metricsSection.getBoundingClientRect();
+            if (rect.top <= window.innerHeight * 0.85 && !counterStarted) {
+                counterStarted = true;
+                runCounters();
+            }
+        });
+
+        // Trigger right away if loaded into view
+        setTimeout(() => {
+            const rect = document.getElementById('metrics').getBoundingClientRect();
+            if (rect.top <= window.innerHeight) {
+                counterStarted = true;
+                runCounters();
+            }
+        }, 300);
+
+        // 3. Category Filter Tabs for Projects
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-emerald-500', 'text-slate-950', 'font-bold');
+                    b.classList.add('text-slate-300');
+                });
+                btn.classList.add('active', 'bg-emerald-500', 'text-slate-950', 'font-bold');
+                btn.classList.remove('text-slate-300');
+
+                const filter = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    if (filter === 'all' || cat === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. Modal Handler for Projects
+        const modal = document.getElementById('projectModal');
+        const modalCard = document.getElementById('modalCard');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMeta = document.getElementById('modalMeta');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalTags = document.getElementById('modalTags');
+
+        function openModal(title, meta, desc, tags) {
+            modalTitle.innerText = title;
+            modalMeta.innerText = meta;
+            modalDesc.innerText = desc;
+            
+            modalTags.innerHTML = '';
+            tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'px-2.5 py-1 rounded bg-white/5 border border-white/10 text-xs font-mono text-emerald-300';
+                span.innerText = tag;
+                modalTags.appendChild(span);
+            });
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalCard.classList.remove('scale-95');
+            modalCard.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modalCard.classList.remove('scale-100');
+            modalCard.classList.add('scale-95');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // 5. Mobile Drawer Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function toggleDrawer(open) {
+            if (open) {
+                mobileDrawer.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+            } else {
+                mobileDrawer.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => toggleDrawer(false));
+        });
+
+        // 6. Contact Form Simulated Submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            const successBox = document.getElementById('formSuccess');
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Transmitting...</span>`;
+
+            setTimeout(() => {
+                submitBtn.innerHTML = `<span>Sent Successfully</span>`;
+                successBox.classList.remove('hidden');
+                document.getElementById('contactForm').reset();
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<span>Transmit Message</span> <i data-lucide="send" class="w-4 h-4"></i>`;
+                    lucide.createIcons();
+                }, 4000);
+            }, 800);
+        }
+    </script>
+</body>
+</html>
